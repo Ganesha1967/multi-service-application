@@ -1,5 +1,26 @@
 {
-  "dependencies": {
-    "react-hot-toast": "^2.6.1"
+  "name": "multi-service-application",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend/Task-Manager"
+  ],
+  "devDependencies": {
+    "eslint-config-prettier": "^10.1.8",
+    "oxlint": "^0.16.0",
+    "prettier": "^3.10.1",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.1"
+  },
+  "lint-staged": {
+    "*.{js,jsx,json,css,md}": [
+      "prettier --write"
+    ]
+  },
+  "scripts": {
+    "lint": "oxlint .",
+    "lint:fix": "oxlint . --fix",
+    "format": "prettier --write .",
+    "prepare": "husky"
   }
 }
